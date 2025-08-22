@@ -6,6 +6,8 @@ import androidx.activity.ComponentActivity
 import androidx.core.content.res.ResourcesCompat
 import xyz.wingio.syntakts.android.render
 import xyz.wingio.syntakts.android.style.DefaultFontResolver
+import xyz.wingio.syntakts.style.Color
+import xyz.wingio.syntakts.syntakts
 
 class AndroidTestActivity : ComponentActivity() {
 
@@ -23,9 +25,12 @@ class AndroidTestActivity : ComponentActivity() {
             `println("hi")`
         """.trimIndent()
 
+        val syntaks = syntakts {
+            addTestRules(usernameColor = Color.MAGENTA)
+        }
         findViewById<TextView>(R.id.test_text).render(
             text = testString,
-            syntakts = TestSyntakts,
+            syntakts = syntaks,
             context = Context(this),
             enableClickable = true
         )

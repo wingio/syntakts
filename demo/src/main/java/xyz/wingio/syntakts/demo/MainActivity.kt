@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
@@ -37,7 +38,10 @@ import xyz.wingio.syntakts.demo.ui.theme.SyntaktsTheme
 
 import xyz.wingio.syntakts.compose.material3.clickable.ClickableText
 import xyz.wingio.syntakts.compose.rememberRendered
+import xyz.wingio.syntakts.compose.rememberSyntakts
 import xyz.wingio.syntakts.compose.style.DefaultFontResolver
+import xyz.wingio.syntakts.compose.style.toSyntaktsColor
+import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
 
@@ -52,6 +56,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             SyntaktsTheme {
                 var text by remember { mutableStateOf("**bold** *italic* __underline__ ~~strikethrough~~ `code`") }
+                var usernameColor by remember { mutableStateOf(Color.Magenta) }
 
                 // A surface container using the 'background' color from the theme
                 Surface(
@@ -65,8 +70,11 @@ class MainActivity : ComponentActivity() {
                             .padding(16.dp)
                             .fillMaxSize()
                     ) {
+                        val syntaks = rememberSyntakts(usernameColor) {
+                            addTestRules(usernameColor.toSyntaktsColor())
+                        }
                         ClickableText(
-                            text = TestSyntakts.rememberRendered(text, Context(LocalContext.current)),
+                            text = syntaks.rememberRendered(text, Context(LocalContext.current)),
                             inlineContent = mapOf(
                                 "heart" to InlineTextContent(
                                     Placeholder(LocalTextStyle.current.fontSize, LocalTextStyle.current.fontSize, PlaceholderVerticalAlign.Center)
@@ -90,6 +98,11 @@ class MainActivity : ComponentActivity() {
                             },
                             modifier = Modifier.weight(1f).fillMaxWidth()
                         )
+                        Button(
+                            onClick = { usernameColor = Color(Random.nextLong()) }
+                        ) {
+                            Text("Change username color")
+                        }
                         Button(
                             onClick = { startActivity(atIntent) }
                         ) {
