@@ -38,6 +38,33 @@ import xyz.wingio.syntakts.syntakts
 @Composable
 public fun <C> rememberSyntakts(builder: Syntakts.Builder<C>.() -> Unit): Syntakts<C> = remember { syntakts(builder) }
 
+@Composable
+public fun <C> rememberSyntakts(
+    key1: Any?,
+    builder: Syntakts.Builder<C>.() -> Unit
+): Syntakts<C> = remember(key1, builder) { syntakts(builder) }
+
+@Composable
+public fun <C> rememberSyntakts(
+    key1: Any?,
+    key2: Any?,
+    builder: Syntakts.Builder<C>.() -> Unit
+): Syntakts<C> = remember(key1, key2) { syntakts(builder) }
+
+@Composable
+public fun <C> rememberSyntakts(
+    key1: Any?,
+    key2: Any?,
+    key3: Any?,
+    builder: Syntakts.Builder<C>.() -> Unit
+): Syntakts<C> = remember(key1, key2, key3) { syntakts(builder) }
+
+@Composable
+public fun <C> rememberSyntakts(
+    vararg keys: Any?,
+    builder: Syntakts.Builder<C>.() -> Unit
+): Syntakts<C> = remember(*keys) { syntakts(builder) }
+
 /**
  * Parse and render the given [text] using the defined rules into an [AnnotatedString]
  * ---
@@ -81,7 +108,7 @@ public fun <C> Syntakts<C>.rememberRendered(
 ): AnnotatedString {
     val builder = remember { AnnotatedStyledTextBuilder(fontResolver = fontResolver) }
 
-    LaunchedEffect(text, context) {
+    LaunchedEffect(this, text, context) {
         builder.clear()
         ClickHandlerStore.clearForBuilder(builder.id)
     }
@@ -92,7 +119,7 @@ public fun <C> Syntakts<C>.rememberRendered(
         }
     }
 
-    return remember(text, context, fontResolver) {
+    return remember(this, text, context, fontResolver) {
         render(text, context, fontResolver, builder)
     }
 }
