@@ -36,7 +36,7 @@ import xyz.wingio.syntakts.syntakts
  * @return [Syntakts]
  */
 @Composable
-public fun <C> rememberSyntakts(builder: Syntakts.Builder<C>.() -> Unit): Syntakts<C> = remember { syntakts(builder) }
+public inline fun <C> rememberSyntakts(crossinline builder: Syntakts.Builder<C>.() -> Unit): Syntakts<C> = remember { syntakts(builder) }
 
 /**
  * Parse and render the given [text] using the defined rules into an [AnnotatedString]
