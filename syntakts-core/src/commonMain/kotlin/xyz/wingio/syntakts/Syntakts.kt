@@ -345,8 +345,9 @@ public class Syntakts<C> internal constructor(
  * @param builder A lambda given an instance of [Syntakts.Builder], this is where you declare rules
  * @return [Syntakts]
  */
-public fun <C> syntakts(builder: Syntakts.Builder<C>.() -> Unit): Syntakts<C> {
-    val _builder = Syntakts.Builder<C>().also(builder)
-    _builder.addTextRule() // Add a plain text rule to match anything not caught by another rule
-    return _builder.build()
+public inline fun <C> syntakts(builder: Syntakts.Builder<C>.() -> Unit): Syntakts<C> {
+    return Syntakts.Builder<C>()
+        .also(builder)
+        .addTextRule() // Add a plain text rule to match anything not caught by another rule
+        .build()
 }
